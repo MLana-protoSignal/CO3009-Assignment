@@ -20,6 +20,8 @@ typedef struct {
 struct sTask *SCH_task_head;
 uint32_t* task_ID_Arr;
 int task_ID_num;
+int SCH_count;
+int countTick;
 
 void     SCH_Init(void);
 uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD);

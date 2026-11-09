@@ -2,8 +2,9 @@
 
 void SCH_Init(void){
     task_ID_num = 0;
-    task_ID_num = 0;
     task_ID_Arr = NULL;
+    SCH_count = 0;
+    countTick = 0;
 }
 
 /* Chưa thể hiện được cái delay nên delay đang bị lỗi, cần chú ý khúc này */
@@ -33,6 +34,7 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
             task_ID_Arr[index] = PERIOD;
             SCH_task_add->TaskID = index;
         }
+        SCH_task_head->delay = delay - DELAY;
         SCH_task_add->next = SCH_task_head;
         SCH_task_head = SCH_task_add;
         
