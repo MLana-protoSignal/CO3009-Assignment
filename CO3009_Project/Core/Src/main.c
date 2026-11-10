@@ -103,11 +103,10 @@ int main(void)
   /* Infinite loop */
   while (1)
   {
-	  for (int i = 0; i < 4; i++) {
-	      HAL_GPIO_WritePin(TL1_1_GPIO_Port, TL1_1_Pin, (i >> 1) & 1);
-	      HAL_GPIO_WritePin(TL1_2_GPIO_Port, TL1_2_Pin, i & 1);
-	      HAL_Delay(2000);
-	  }
+	  if (HAL_GPIO_ReadPin(BTN_1_GPIO_Port, BTN_1_Pin) == GPIO_PIN_RESET)
+	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);
+	  else
+	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
   }
 }
 
