@@ -103,10 +103,12 @@ int main(void)
   /* Infinite loop */
   while (1)
   {
-	  if (HAL_GPIO_ReadPin(BTN_4_GPIO_Port, BTN_4_Pin) == GPIO_PIN_RESET)
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);
-	  else
-	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+	  // Thử lần lượt 4 tổ hợp (0,0) (0,1) (1,0) (1,1), mỗi tổ hợp giữ 2 giây
+	  for (int i = 0; i < 4; i++) {
+	      HAL_GPIO_WritePin(TL2_1_GPIO_Port, TL2_1_Pin, (i >> 1) & 1);
+	      HAL_GPIO_WritePin(TL2_2_GPIO_Port, TL2_2_Pin, i & 1);
+	      HAL_Delay(2000);
+	  }
   }
 }
 
