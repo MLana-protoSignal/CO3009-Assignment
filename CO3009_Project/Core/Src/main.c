@@ -62,7 +62,11 @@ static void MX_TIM2_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+volatile uint8_t found1;
+volatile uint8_t found2;
+volatile uint8_t found3;
+volatile uint8_t found4;
+int n = 0;
 /* USER CODE END 0 */
 
 /**
@@ -103,21 +107,22 @@ int main(void)
   /* Infinite loop */
   while (1)
   {
-	  uint8_t found[8]; int n = 0;
 	  for (uint8_t addr = 1; addr < 128; addr++) {
-	      if (HAL_I2C_IsDeviceReady(&hi2c1, addr << 1, 1, 10) == HAL_OK)
-	      {
-	          if (n < 8) found[n++] = addr;   // đặt breakpoint để xem mảng found
-	          HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 1);
+		  if (HAL_I2C_IsDeviceReady(&hi2c1, addr << 1, 1, 10) == HAL_OK)
+	  	  {
+			  if (n < 1) found1 = addr;   // đặt breakpoint để xem mảng found
+	  	      else if (n < 2) found2 = addr;
+	  	      else if (n < 3) found3 = addr;
+	  	      else found4 = addr;
+			  n++;
+	  	      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 1);
 	      }
-	      else{
-	    	  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 0);
-	      }
-	      HAL_Delay(1000);
+	  	  else{
+	  		  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 0);
+	  	  }
 	  }
 	  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 1);
 	  HAL_Delay(10000);
-	  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 0);
   }
 }
 
