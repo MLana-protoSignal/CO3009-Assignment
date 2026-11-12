@@ -5,21 +5,31 @@
 #include "scheduler.h"
 
 #define CLOCK_PERIOD_MS 10
-#define MAX_TIMER 256
+#define TIMER_SET_SUCCESSFULLY 0
+#define TIMER_SET_FAILED 1
 
 typedef struct {
     uint32_t Time;
-    uint16_t Timer_ID;
-    uint8_t Flag;
-    uint8_t Used;
-} timer_manage ;
+    uint8_t *Flag;
+    uint32_t Timer_ID;
+    struct timer_manage *next;
+} timer_manage;
 
-uint16_t timer_count;
-struct timer_manage timer_process[256]; 
+static volatile uint32_t timer_count_tick;
+static volatile uint32_t timer_count;
+static volatile struct timer_manage *timer_head;
 
-void timer_reset(void);
-uint16_t set_new_timer(uint32_t);
-void set_timer(uint16_t, uint32_t);
+static inline uint32_t timer_Lock(void) {
+    uint32_t primask = __get_PRIMASK();
+    __disable_irq();
+    return primask;
+}
+static inline void timer_Unlock(uint32_t primask) {
+    __set_PRIMASK(primask);
+}
+
+uint8_t read_timer_flag(uint8_t*);
+uint8_t* set_timer(uint32_t, uint32_t);
 void timer_run(void);
 
 #endif
