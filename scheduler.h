@@ -3,6 +3,7 @@
 
 #include "main.h"
 
+#define CLOCK_PERIOD_MS 10
 #define ADD_SUCCESSFULLY 
 #define ADD_FAILED 1
 #define DELETE_SUCCESSFULLY 0
@@ -19,7 +20,7 @@ typedef struct {
 
 static volatile struct sTask *SCH_task_head;
 static volatile uint32_t SCH_count;
-static volatile uint32_t countTick;
+static volatile uint32_t SCH_count_tick;
 static volatile uint8_t SCH_run;
 
 static inline uint32_t SCH_Lock(void) {
