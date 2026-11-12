@@ -3,7 +3,6 @@
 
 #include "main.h"
 
-#define CLOCK_PERIOD_MS 10
 #define ADD_SUCCESSFULLY 
 #define ADD_FAILED 1
 #define DELETE_SUCCESSFULLY 0
@@ -18,10 +17,18 @@ typedef struct {
     struct sTask *next;
 } sTask;
 
+typedef struct {
+    uint8_t Used;
+    struct sID *next;
+} sID;
+
 static volatile struct sTask *SCH_task_head;
+static volatile struct sID *SCH_ID_head;
 static volatile uint32_t SCH_count;
 static volatile uint32_t SCH_count_tick;
 static volatile uint8_t SCH_run;
+static volatile uint8_t SCH_free;
+static void (*pFn)(void);
 
 static inline uint32_t SCH_Lock(void) {
     uint32_t primask = __get_PRIMASK();
@@ -37,10 +44,11 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD);
 uint8_t  SCH_Delete_Task(uint32_t taskID);
 void     SCH_Update(void);          
 void     SCH_Dispatch_Tasks(void);  
+
+static void SCH_Add_Old_Task(void (*pFunc)(void), uint32_t TASKID, uint32_t DELAY, uint32_t PERIOD);
+void     SCH_Delete_All_Task(void);
 void     SCH_Enable(void);  
 void     SCH_Disable(void);  
 uint32_t SCH_Take_NumTask(void);
-uint8_t  SCH_Check_Run(void);
-struct sTask* SCH_Take_Head(void);
 
 #endif
