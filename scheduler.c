@@ -12,7 +12,7 @@ void SCH_Init(void){
 uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
     while (SCH_free != 1);
     if(SCH_task_head == NULL){
-        struct sTask *SCH_task_add = malloc(sizeof(struct sTask));
+        sTask *SCH_task_add = malloc(sizeof(sTask));
         if(SCH_task_add == NULL){
             return 0;
         }
@@ -20,7 +20,7 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
         SCH_task_add->(*pTask) = (*pFunc);
         SCH_task_add->Delay = DELAY;           
         SCH_task_add->Period = PERIOD;
-        SCH_ID_head = malloc(sizeof(struct sID));
+        SCH_ID_head = malloc(sizeof(sID));
         SCH_ID_head->Used = 1;
         SCH_ID_head->next = NULL;
         SCH_task_add->TaskID = 0; 
@@ -33,7 +33,7 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
     }
 
     if(SCH_task_head->Delay > DELAY){
-        struct sTask *SCH_task_add = malloc(sizeof(struct sTask));
+        sTask *SCH_task_add = malloc(sizeof(sTask));
         if(SCH_task_add == NULL){
             return 0;
         }
@@ -44,7 +44,7 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
         SCH_task_add->RunMe = 0;
         SCH_task_head->Delay = SCH_task_head->Delay - DELAY;
         uint32_t i = 0;
-        struct sID *SCH_ID_current = SCH_ID_head;
+        sID *SCH_ID_current = SCH_ID_head;
         while (SCH_ID_current != NULL)
         {
             if (SCH_ID_current->Used == 0){
@@ -56,7 +56,7 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
             i++;
         }
         if (SCH_ID_current == NULL){
-            SCH_ID_tail->next = malloc(sizeof(struct sID));
+            SCH_ID_tail->next = malloc(sizeof(sID));
             if (SCH_ID_tail->next == NULL)
             {
                 free(SCH_task_add);
@@ -78,11 +78,11 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
         return SCH_task_add->TaskID;
     }
 
-    struct sTask *SCH_task_current = SCH_task_head;
+    sTask *SCH_task_current = SCH_task_head;
     uint32_t delay_sum = 0;
     while(SCH_task_current->next != NULL){
         if(SCH_task_current->next->Delay + delay_sum > DELAY){
-            struct sTask *SCH_task_add = malloc(sizeof(struct sTask));
+            sTask *SCH_task_add = malloc(sizeof(sTask));
             if(SCH_task_add == NULL){
                 SCH_task_current = NULL;
 
@@ -95,7 +95,7 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
             SCH_task_add->RunMe = 0;
             if(SCH_task_current->next != NULL) SCH_task_current->next->Delay = SCH_task_current->next->Delay - DELAY;
             uint32_t i = 0;
-            struct sID *SCH_ID_current = SCH_ID_head;
+            sID *SCH_ID_current = SCH_ID_head;
             while (SCH_ID_current != NULL)
             {
                 if (SCH_ID_current->Used == 0){
@@ -107,7 +107,7 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
                 i++;
             }
             if (SCH_ID_current == NULL){
-                SCH_ID_tail->next = malloc(sizeof(struct sID));
+                SCH_ID_tail->next = malloc(sizeof(sID));
                 if (SCH_ID_tail->next == NULL)
                 {
                     free(SCH_task_add);
@@ -135,7 +135,7 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
     }
 
     delay_sum += SCH_task_current->Delay;
-    struct sTask *SCH_task_add = malloc(sizeof(struct sTask));
+    sTask *SCH_task_add = malloc(sizeof(sTask));
     if(SCH_task_add == NULL){
         SCH_task_current = NULL;
 
@@ -146,7 +146,7 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
     SCH_task_add->Period = PERIOD;          
     SCH_task_add->RunMe = 0;
     uint32_t i = 0;
-    struct sID *SCH_ID_current = SCH_ID_head;
+    sID *SCH_ID_current = SCH_ID_head;
     while (SCH_ID_current != NULL)
     {
         if (SCH_ID_current->Used == 0){
@@ -158,7 +158,7 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
         i++;
     }
     if (SCH_ID_current == NULL){
-        SCH_ID_tail->next = malloc(sizeof(struct sID));
+        SCH_ID_tail->next = malloc(sizeof(sID));
         if (SCH_ID_tail->next == NULL)
         {
             free(SCH_task_add);
@@ -183,9 +183,9 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
 
 uint8_t SCH_Delete_Task(uint32_t taskID){
     if(SCH_task_head->TaskID == taskID){
-        struct sTask *SCH_task_delete = SCH_task_head;
+        sTask *SCH_task_delete = SCH_task_head;
         uint32_t i = 0;
-        struct sID *SCH_ID_current = SCH_ID_head;
+        sID *SCH_ID_current = SCH_ID_head;
         while (SCH_ID_current != NULL)
         {
             if (i == taskID){
@@ -202,13 +202,13 @@ uint8_t SCH_Delete_Task(uint32_t taskID){
         return DELETE_SUCCESSFULLY;
     }
 
-    struct sTask *SCH_task_current = SCH_task_head;
+    sTask *SCH_task_current = SCH_task_head;
     while(SCH_task_current->next != NULL){
         if(SCH_task_current->next->TaskID == taskID){
-            struct sTask *SCH_task_delete = SCH_task_current->next;
+            sTask *SCH_task_delete = SCH_task_current->next;
             SCH_task_delete->next->Delay = SCH_task_delete->next->Delay + SCH_task_delete->Delay;
             uint32_t i = 0;
-            struct sID *SCH_ID_current = SCH_ID_head;
+            sID *SCH_ID_current = SCH_ID_head;
             while (SCH_ID_current != NULL)
             {
                 if (i == taskID){
@@ -270,7 +270,7 @@ void SCH_Dispatch_Tasks(void){
 
 static void SCH_Add_Old_Task(void (*pFunc)(void), uint32_t TASKID, uint32_t DELAY, uint32_t PERIOD){
     if(SCH_task_head->Delay > DELAY){
-        struct sTask *SCH_task_add = malloc(sizeof(struct sTask));
+        sTask *SCH_task_add = malloc(sizeof(sTask));
         if(SCH_task_add == NULL){
             return;
         }
@@ -281,7 +281,7 @@ static void SCH_Add_Old_Task(void (*pFunc)(void), uint32_t TASKID, uint32_t DELA
         SCH_task_add->RunMe = 0;
         SCH_task_head->Delay = SCH_task_head->Delay - DELAY;
         uint32_t i = 0;
-        struct sID *SCH_ID_current = SCH_ID_head;
+        sID *SCH_ID_current = SCH_ID_head;
         while (SCH_ID_current != NULL)
         {
             if (i == TASKID){
@@ -300,11 +300,11 @@ static void SCH_Add_Old_Task(void (*pFunc)(void), uint32_t TASKID, uint32_t DELA
         return;
     }
 
-    struct sTask *SCH_task_current = SCH_task_head;
+    sTask *SCH_task_current = SCH_task_head;
     uint32_t delay_sum = 0;
     while(SCH_task_current->next != NULL){
         if(SCH_task_current->next->Delay + delay_sum > DELAY){
-            struct sTask *SCH_task_add = malloc(sizeof(struct sTask));
+            sTask *SCH_task_add = malloc(sizeof(sTask));
             if(SCH_task_add == NULL){
                 SCH_task_current = NULL;
 
@@ -317,7 +317,7 @@ static void SCH_Add_Old_Task(void (*pFunc)(void), uint32_t TASKID, uint32_t DELA
             SCH_task_add->RunMe = 0;
             if(SCH_task_current->next != NULL) SCH_task_current->next->Delay = SCH_task_current->next->Delay - DELAY;
             uint32_t i = 0;
-            struct sID *SCH_ID_current = SCH_ID_head;
+            sID *SCH_ID_current = SCH_ID_head;
             while (SCH_ID_current != NULL)
             {
                 if (i == TASKID){
@@ -342,7 +342,7 @@ static void SCH_Add_Old_Task(void (*pFunc)(void), uint32_t TASKID, uint32_t DELA
     }
 
     delay_sum += SCH_task_current->Delay;
-    struct sTask *SCH_task_add = malloc(sizeof(struct sTask));
+    sTask *SCH_task_add = malloc(sizeof(sTask));
     if(SCH_task_add == NULL){
         SCH_task_current = NULL;
 
@@ -353,7 +353,7 @@ static void SCH_Add_Old_Task(void (*pFunc)(void), uint32_t TASKID, uint32_t DELA
     SCH_task_add->Period = PERIOD;          
     SCH_task_add->RunMe = 0;
     uint32_t i = 0;
-    struct sID *SCH_ID_current = SCH_ID_head;
+    sID *SCH_ID_current = SCH_ID_head;
     while (SCH_ID_current != NULL)
     {
         if (i == TASKID){
@@ -375,11 +375,11 @@ static void SCH_Add_Old_Task(void (*pFunc)(void), uint32_t TASKID, uint32_t DELA
 
 void SCH_Delete_All_Task(void){
     SCH_Disable;
-    struct sID *SCH_ID_current = SCH_ID_head;
+    sID *SCH_ID_current = SCH_ID_head;
     while (SCH_ID_current != NULL)
     {
         SCH_Delete_Task(i);
-        struct sID *SCH_ID_delete = SCH_ID_current;
+        sID *SCH_ID_delete = SCH_ID_current;
         SCH_ID_current = SCH_ID_current->next;
         i++;
         free(SCH_ID_delete)
