@@ -2,9 +2,11 @@
 
 void SCH_Init(void){
     SCH_task_head = NULL;
-    SCH_count = 0;
     SCH_ID_head = NULL;
-    countTick = 0;
+    SCH_count = 0;
+    SCH_count_tick = 0;
+    SCH_run = 0;
+    SCH_free = 1;
 }
 
 uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
