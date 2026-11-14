@@ -415,8 +415,7 @@ void SCH_Dispatch_Tasks(void){
         uint32_t key = SCH_Lock();
         SCH_count_tick--;
         SCH_Unlock(key);
-        SCH_task_head->Delay--;
-        if(SCH_task_head->Delay > 0) return;
+        if(SCH_task_head->Delay > 0) SCH_task_head->Delay--;
 
         while(SCH_task_head != NULL && SCH_task_head->Delay <= 0){
             SCH_task_head->pTask();
