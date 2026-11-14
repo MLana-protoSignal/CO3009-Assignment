@@ -15,7 +15,6 @@ typedef struct timer_manage_t {
     struct timer_manage_t *next;
 } timer_manage;
 
-uint8_t read_timer_flag(uint8_t*);
 uint8_t* set_timer(uint32_t, uint32_t);
 void timer_run(void);
 void timer_start(TIM_HandleTypeDef*);
