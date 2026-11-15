@@ -152,7 +152,7 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
             SCH_task_add->pTask = pFunc;
             SCH_task_add->Delay = DELAY - delay_sum;           
             SCH_task_add->Period = PERIOD;          
-            SCH_task_current->next->Delay -= DELAY;
+            SCH_task_current->next->Delay -= SCH_task_add->Delay;
             SCH_task_add->next = SCH_task_current->next;
             SCH_task_current->next = SCH_task_add;
 
@@ -255,7 +255,7 @@ static void SCH_Add_Old_Task(void (*pFunc)(void), uint32_t TASKID, uint32_t DELA
         SCH_task_add->pTask = pFunc;
         SCH_task_add->Delay = DELAY;           
         SCH_task_add->Period = PERIOD;     
-        SCH_task_head->Delay = SCH_task_head->Delay - DELAY;
+        SCH_task_head->Delay -= DELAY;
         uint32_t i = 0;
         sID *SCH_ID_current = SCH_ID_head;
         while (SCH_ID_current != NULL)
@@ -290,7 +290,7 @@ static void SCH_Add_Old_Task(void (*pFunc)(void), uint32_t TASKID, uint32_t DELA
             SCH_task_add->pTask = pFunc;
             SCH_task_add->Delay = DELAY - delay_sum;           
             SCH_task_add->Period = PERIOD;  
-            SCH_task_current->next->Delay -= DELAY;
+            SCH_task_current->next->Delay -= SCH_task_add->Delay;
             uint32_t i = 0;
             sID *SCH_ID_current = SCH_ID_head;
             while (SCH_ID_current != NULL)
@@ -371,7 +371,7 @@ uint8_t SCH_Delete_Task(uint32_t taskID){
     while(SCH_task_current->next != NULL){
         if(SCH_task_current->next->TaskID == taskID){
             sTask *SCH_task_delete = SCH_task_current->next;
-            SCH_task_delete->next->Delay += SCH_task_delete->Delay;
+            if (SCH_task_delete->next != NULL) SCH_task_delete->next->Delay += SCH_task_delete->Delay;
             uint32_t i = 0;
             sID *SCH_ID_current = SCH_ID_head;
             while (SCH_ID_current != NULL)
