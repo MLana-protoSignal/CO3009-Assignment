@@ -138,6 +138,7 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
                 if (SCH_ID_tail->next == NULL)
                 {
                     free(SCH_task_add);
+                    SCH_task_current = NULL;
                     SCH_ID_current = NULL;
                     SCH_free = 1;
 
@@ -150,7 +151,7 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
                 SCH_task_add->TaskID = i;
             }
             SCH_task_add->pTask = pFunc;
-            SCH_task_add->Delay = DELAY - delay_sum -SCH_task_current->Delay;           
+            SCH_task_add->Delay = DELAY - delay_sum - SCH_task_current->Delay;           
             SCH_task_add->Period = PERIOD;          
             SCH_task_current->next->Delay -= SCH_task_add->Delay;
             SCH_task_add->next = SCH_task_current->next;
