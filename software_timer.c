@@ -115,7 +115,7 @@ uint8_t* set_timer(uint32_t ID, uint32_t TIME){
             }
             *(timer_add->Flag) = 0;
             timer_add->Time = time_tick - time_sum;          
-            timer_current->next->Time -= time_tick;
+            timer_current->next->Time -= timer_add->Time;
             timer_add->Timer_ID = ID;
             timer_add->next = timer_current->next;
             timer_current->next = timer_add;
