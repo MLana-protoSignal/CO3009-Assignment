@@ -193,6 +193,7 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
         if (SCH_ID_tail->next == NULL)
         {
             free(SCH_task_add);
+            SCH_task_current = NULL;
             SCH_ID_current = NULL;
             SCH_free = 1;
 
@@ -455,6 +456,7 @@ void SCH_Delete_All_Task(void){
         free(SCH_ID_delete);
         i++;
     }
+    SCH_count = 0;
     SCH_ID_head = NULL;
     SCH_ID_tail = NULL;
     SCH_task_head = NULL;
