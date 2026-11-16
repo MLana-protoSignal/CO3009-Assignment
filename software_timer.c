@@ -97,7 +97,7 @@ uint8_t* set_timer(uint32_t ID, uint32_t TIME){
     timer_current = timer_head;
     uint32_t time_sum = 0;
     while(timer_current->next != NULL){
-        if(timer_current->next->Time + time_sum > time_tick){
+        if(timer_current->Time + timer_current->next->Time + time_sum > time_tick){
             timer_manage *timer_add = (timer_manage*)malloc(sizeof(timer_manage));
             if(timer_add == NULL){
                 timer_current = NULL;
@@ -114,7 +114,7 @@ uint8_t* set_timer(uint32_t ID, uint32_t TIME){
                 return NULL;
             }
             *(timer_add->Flag) = 0;
-            timer_add->Time = time_tick - time_sum;          
+            timer_add->Time = time_tick - time_sum - timer_current->Time;          
             timer_current->next->Time -= timer_add->Time;
             timer_add->Timer_ID = ID;
             timer_add->next = timer_current->next;
