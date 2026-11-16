@@ -457,3 +457,7 @@ void SCH_Delete_All_Task(void){
     SCH_task_head = NULL;
     SCH_Enable();
 }
+
+uint32_t SCH_Num_Task(void){
+    return SCH_count;
+}

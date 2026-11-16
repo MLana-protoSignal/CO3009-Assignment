@@ -28,5 +28,6 @@ void     SCH_Dispatch_Tasks(void);
 void     SCH_Enable(void);  
 void     SCH_Disable(void); 
 void     SCH_Delete_All_Task(void);
+uint32_t SCH_Num_Task(void);
 
 #endif
