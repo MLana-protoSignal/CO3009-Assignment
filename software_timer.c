@@ -86,8 +86,10 @@ uint8_t* set_timer(uint32_t ID, uint32_t TIME){
         }
         *(timer_add->Flag) = 0;
         timer_add->Time = time_tick;  
-        timer_head->Time -= time_tick;
         timer_add->Timer_ID = ID;
+        timer_head->Time -= time_tick;
+        timer_add->next = timer_head;
+        timer_head = timer_add;
 
         timer_count++;
         timer_Unlock(key);
@@ -114,9 +116,9 @@ uint8_t* set_timer(uint32_t ID, uint32_t TIME){
                 return NULL;
             }
             *(timer_add->Flag) = 0;
-            timer_add->Time = time_tick - time_sum - timer_current->Time;          
+            timer_add->Time = time_tick - time_sum - timer_current->Time; 
+            timer_add->Timer_ID = ID;         
             timer_current->next->Time -= timer_add->Time;
-            timer_add->Timer_ID = ID;
             timer_add->next = timer_current->next;
             timer_current->next = timer_add;
 
@@ -137,7 +139,6 @@ uint8_t* set_timer(uint32_t ID, uint32_t TIME){
         timer_Unlock(key);
         return NULL;
     }
-      
     timer_add->Flag = (uint8_t*)malloc(sizeof(uint8_t));
     if(timer_add->Flag == NULL){
         free(timer_add);
@@ -184,4 +185,8 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim) {
         timer_run();
         SCH_Update();
     }
+}
+
+uint32_t timer_Num(void){
+    return timer_count;
 }

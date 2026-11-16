@@ -19,5 +19,6 @@ void timer_init(void);
 uint8_t* set_timer(uint32_t, uint32_t);
 void timer_run(void);
 void timer_start(TIM_HandleTypeDef*);
+uint32_t timer_Num(void);
 
 #endif
