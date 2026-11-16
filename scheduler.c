@@ -112,7 +112,7 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
     sTask *SCH_task_current = SCH_task_head;
     uint32_t delay_sum = 0;
     while(SCH_task_current->next != NULL){
-        if(SCH_task_current->next->Delay + delay_sum > DELAY){
+        if(SCH_task_current->Delay + SCH_task_current->next->Delay + delay_sum > DELAY){
             sTask *SCH_task_add = (sTask*)malloc(sizeof(sTask));
             if(SCH_task_add == NULL){
                 SCH_task_current = NULL;
@@ -150,7 +150,7 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
                 SCH_task_add->TaskID = i;
             }
             SCH_task_add->pTask = pFunc;
-            SCH_task_add->Delay = DELAY - delay_sum;           
+            SCH_task_add->Delay = DELAY - delay_sum -SCH_task_current->Delay;           
             SCH_task_add->Period = PERIOD;          
             SCH_task_current->next->Delay -= SCH_task_add->Delay;
             SCH_task_add->next = SCH_task_current->next;
@@ -279,7 +279,7 @@ static void SCH_Add_Old_Task(void (*pFunc)(void), uint32_t TASKID, uint32_t DELA
     sTask *SCH_task_current = SCH_task_head;
     uint32_t delay_sum = 0;
     while(SCH_task_current->next != NULL){
-        if(SCH_task_current->next->Delay + delay_sum > DELAY){
+        if(SCH_task_current->Delay + SCH_task_current->next->Delay + delay_sum > DELAY){
             sTask *SCH_task_add = (sTask*)malloc(sizeof(sTask));
             if(SCH_task_add == NULL){
                 SCH_task_current = NULL;
@@ -288,7 +288,7 @@ static void SCH_Add_Old_Task(void (*pFunc)(void), uint32_t TASKID, uint32_t DELA
             }
 
             SCH_task_add->pTask = pFunc;
-            SCH_task_add->Delay = DELAY - delay_sum;           
+            SCH_task_add->Delay = DELAY - delay_sum - SCH_task_current->Delay;           
             SCH_task_add->Period = PERIOD;  
             SCH_task_current->next->Delay -= SCH_task_add->Delay;
             uint32_t i = 0;
