@@ -363,6 +363,7 @@ uint8_t SCH_Delete_Task(uint32_t taskID){
         SCH_task_head = SCH_task_delete->next;
 
         free(SCH_task_delete);
+        SCH_ID_current = NULL;
         SCH_count--;
         return DELETE_SUCCESSFULLY;
     }
@@ -387,6 +388,7 @@ uint8_t SCH_Delete_Task(uint32_t taskID){
 
             free(SCH_task_delete);
             SCH_task_current = NULL;
+            SCH_ID_current = NULL;
             SCH_count--;
             return DELETE_SUCCESSFULLY;
         }
