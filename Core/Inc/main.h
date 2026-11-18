@@ -32,6 +32,7 @@ extern "C" {
 #include <stdlib.h>
 #include "scheduler.h"
 #include "software_timer.h"
+
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -73,6 +74,8 @@ void Error_Handler(void);
 #define TL2_2_GPIO_Port GPIOB
 #define BTN_3_Pin GPIO_PIN_7
 #define BTN_3_GPIO_Port GPIOC
+#define LD1_Pin GPIO_PIN_9
+#define LD1_GPIO_Port GPIOC
 #define BTN_1_Pin GPIO_PIN_8
 #define BTN_1_GPIO_Port GPIOA
 #define BTN_2_Pin GPIO_PIN_9
