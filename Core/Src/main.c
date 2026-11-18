@@ -73,7 +73,7 @@ void toggle_TL1(void){
 	HAL_GPIO_TogglePin(TL1_1_GPIO_Port, TL1_1_Pin);
 }
 void one_shot_test(void){
-	HAL_GPIO_TogglePin(TL2_1_GPIO_Port, TL2_1_Pin);
+	HAL_GPIO_TogglePin(LD1_GPIO_Port, LD1_Pin);
 }
 /* USER CODE END 0 */
 
@@ -109,16 +109,36 @@ int main(void)
   MX_I2C1_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
-
+  SCH_Init();
+  timer_init();
+  HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, 0);
+  HAL_GPIO_WritePin(TL1_1_GPIO_Port, TL1_1_Pin, 0);
+  HAL_GPIO_WritePin(TL1_2_GPIO_Port, TL1_2_Pin, 0);
+  HAL_GPIO_WritePin(LD1_GPIO_Port, LD1_Pin, 0);
+  uint8_t* flag1 = set_timer(0, 60000); 	// 60000 ms
+  uint8_t* flag2 = set_timer(1, 500); 		// 500 ms
+  numtimer1 = timer_Num();
+  SCH_Add_Task(toggle_PA5, 1, 50);    		// 500 ms (tick 10 ms)
+  SCH_Add_Task(toggle_TL1, 0, 100);    		// 1000 ms
+  SCH_Add_Task(one_shot_test, 1000, 0); 	// chạy 1 lần sau 10000 ms
+  numtask1 = SCH_Num_Task();
+  timer_start(&htim2);
+  SCH_Enable();
   /* USER CODE END 2 */
 
   /* Infinite loop */
   while (1)
   {
-	  if (HAL_GPIO_ReadPin(BTN_2_GPIO_Port, BTN_2_Pin) == GPIO_PIN_RESET)
-	      HAL_GPIO_WritePin(LD1_GPIO_Port, LD1_Pin, GPIO_PIN_SET);
-	  else
-	      HAL_GPIO_WritePin(LD1_GPIO_Port, LD1_Pin, GPIO_PIN_RESET);
+	  if (*flag1 == 1){
+		  SCH_Delete_All_Task();
+	  	  numtimer2 = timer_Num();
+	  	  numtask2 = SCH_Num_Task();
+	  }
+	  if (*flag2 == 1){
+		  HAL_GPIO_TogglePin(TL1_2_GPIO_Port, TL1_2_Pin);
+		  flag2 = set_timer(1, 500);
+	  }
+	  SCH_Dispatch_Tasks();
   }
 }
 
