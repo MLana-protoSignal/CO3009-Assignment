@@ -29,7 +29,13 @@ void SCH_Init(void){
 }
 
 uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
-    while (SCH_free != 1);
+    /* [fix] The old "while (SCH_free != 1);" hung forever when a task called
+       SCH_Add_Task while SCH_Dispatch_Tasks was running (SCH_free is 0 there).
+       The list is only touched from the main context, so no wait is needed. */
+
+    /* [fix] A task runs on tick max(DELAY, 1). A DELAY of 0 used to "use up"
+       one tick, so every task queued behind it ran one tick late. */
+    if (DELAY == 0) DELAY = 1;
     SCH_free = 0;
     if(SCH_task_head == NULL){
         sTask *SCH_task_add = (sTask*)malloc(sizeof(sTask));
@@ -39,16 +45,20 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
             return 0;
         }
             
-        SCH_ID_head = (sID*)malloc(sizeof(sID));
-        if (SCH_ID_head == NULL){
-            free(SCH_task_add);
-            SCH_free = 1;
-            return 0;
+        if (SCH_ID_head == NULL){                /* very first task: create the ID list */
+            SCH_ID_head = (sID*)malloc(sizeof(sID));
+            if (SCH_ID_head == NULL){
+                free(SCH_task_add);
+                SCH_free = 1;
+                return 0;
+            }
+            SCH_ID_head->next = NULL;
+            SCH_ID_tail = SCH_ID_head;
         }
+        /* [fix] the list was empty, so ID 0 is free: reuse it instead of
+           allocating a new ID list and leaking the old one */
         SCH_ID_head->Used = 1;
-        SCH_ID_head->next = NULL;
-        SCH_ID_tail = SCH_ID_head;
-        SCH_task_add->TaskID = 0; 
+        SCH_task_add->TaskID = 0;
         SCH_task_add->pTask = pFunc;
         SCH_task_add->Delay = DELAY;           
         SCH_task_add->Period = PERIOD;
@@ -349,8 +359,13 @@ static void SCH_Add_Old_Task(void (*pFunc)(void), uint32_t TASKID, uint32_t DELA
 }
 
 uint8_t SCH_Delete_Task(uint32_t taskID){
+    if(SCH_task_head == NULL) return NOT_FOUND_TASK_ID;     /* [fix] empty list: was a NULL dereference */
+
     if(SCH_task_head->TaskID == taskID){
         sTask *SCH_task_delete = SCH_task_head;
+        /* [fix] the next Delay is relative to the deleted task: add it back,
+           otherwise every task behind it runs too early */
+        if (SCH_task_delete->next != NULL) SCH_task_delete->next->Delay += SCH_task_delete->Delay;
         uint32_t i = 0;
         sID *SCH_ID_current = SCH_ID_head;
         while (SCH_ID_current != NULL)
@@ -446,15 +461,22 @@ void SCH_Disable(void){
 
 void SCH_Delete_All_Task(void){
     SCH_Disable();
+
+    /* [fix] free the tasks first, then the ID list. The old code freed ID nodes
+       while SCH_Delete_Task() still walked the list from SCH_ID_head
+       (heap-use-after-free). */
+    while (SCH_task_head != NULL){
+        sTask *SCH_task_delete = SCH_task_head;
+        SCH_task_head = SCH_task_delete->next;
+        free(SCH_task_delete);
+    }
+
     sID *SCH_ID_current = SCH_ID_head;
-    uint32_t i = 0;
     while (SCH_ID_current != NULL)
     {
         sID *SCH_ID_delete = SCH_ID_current;
         SCH_ID_current = SCH_ID_current->next;
-        if (SCH_ID_delete->Used == 1) SCH_Delete_Task(i);
         free(SCH_ID_delete);
-        i++;
     }
     SCH_count = 0;
     SCH_ID_head = NULL;
