@@ -4,7 +4,7 @@
 #include "main.h"
 #include <stdint.h>
 
-#define LCD_ADDRESS  (0x27 << 1)
+#define LCD_ADDRESS  (0x21 << 1)
 
 /* LCD 20x4 */
 #define LCD_20X4
