@@ -1,4 +1,4 @@
-#include "lcd.h"
+#include "lcd_i2c.h"
 #include <stdio.h>
 
 #define LCD_RS  0x01
@@ -53,11 +53,13 @@ static void LCD_Queue(uint8_t data, uint8_t is_data)
 
 
 /* Gui du lieu den IC I2C LCD */
+volatile HAL_StatusTypeDef lcd_i2c_status;
+
 static void LCD_ExpanderWrite(uint8_t data)
 {
     data |= lcd_backlight;
 
-    HAL_I2C_Master_Transmit(
+    lcd_i2c_status = HAL_I2C_Master_Transmit(
         lcd_i2c,
         LCD_ADDRESS,
         &data,
@@ -227,6 +229,14 @@ void LCD_Task(void)
 }
 
 
+/* Tra ve 1 khi LCD da khoi tao xong va hang doi rong (them moi:
+   display.c chi day du lieu moi vao khi LCD ranh, tranh tran hang doi) */
+uint8_t LCD_IsIdle(void)
+{
+    return (lcd_initialized == 1 && lcd_read_index == lcd_write_index) ? 1 : 0;
+}
+
+
 /* Xoa LCD */
 void LCD_Clear(void)
 {
@@ -295,29 +305,6 @@ void LCD_SendNumber(int32_t number)
 
     LCD_SendString(buffer);
 }
-
-
-/* In so thuc */
-void LCD_SendFloat(float number, uint8_t decimal)
-{
-    char buffer[20];
-
-    if (decimal > 6)
-    {
-        decimal = 6;
-    }
-
-    snprintf(
-        buffer,
-        sizeof(buffer),
-        "%.*f",
-        decimal,
-        (double)number
-    );
-
-    LCD_SendString(buffer);
-}
-
 
 /* Bat tat den nen */
 void LCD_Backlight(uint8_t state)
