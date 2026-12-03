@@ -14,6 +14,9 @@ void LCD_Init(I2C_HandleTypeDef *hi2c);
 /* Goi lien tuc trong while(1) */
 void LCD_Task(void);
 
+/* 1 = da khoi tao xong va hang doi rong */
+uint8_t LCD_IsIdle(void);
+
 void LCD_Clear(void);
 
 void LCD_SetCursor(uint8_t row, uint8_t col);
