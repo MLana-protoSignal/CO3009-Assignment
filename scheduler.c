@@ -33,9 +33,6 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD){
        SCH_Add_Task while SCH_Dispatch_Tasks was running (SCH_free is 0 there).
        The list is only touched from the main context, so no wait is needed. */
 
-    /* [fix] A task runs on tick max(DELAY, 1). A DELAY of 0 used to "use up"
-       one tick, so every task queued behind it ran one tick late. */
-    if (DELAY == 0) DELAY = 1;
     SCH_free = 0;
     if(SCH_task_head == NULL){
         sTask *SCH_task_add = (sTask*)malloc(sizeof(sTask));
