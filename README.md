@@ -87,7 +87,7 @@ CO3009-Assignment/
 
 ## Hướng dẫn vận hành
 ### I. Trạng thái khởi động:
-Ở trạng thái khởi động, hệ thống mặc định ở trạng thái ĐỎ-XANH (Làn 1 đèn đỏ và làn 2 đèn xanh) của chế độ tự động (AUTO). Thời gian đèn đỏ được thiết lập sẵn là 33 giây, thời gian đèn xanh được thiết lập sẵn là 30 giây và thời gian đèn vàng được thiết lập sẵn là 3 giây. Màn hình LCD mặc định ở trạng thái xem đèn (VIEW_LIGHT) của chế độ xem (VIEW) hiển thị trạng thái đèn của 2 làn cùng với thời gian đèn mỗi làn kèm với chữ "AUTO" thể hiện hệ thống đang ở chế độ tự động (AUTO).
+Ở trạng thái khởi động, hệ thống mặc định ở trạng thái ĐỎ-XANH (Làn 1 đèn đỏ và làn 2 đèn xanh) của chế độ tự động (AUTO). Thời gian đèn đỏ được thiết lập sẵn là 33 giây, thời gian đèn xanh được thiết lập sẵn là 30 giây và thời gian đèn vàng được thiết lập sẵn là 3 giây. Màn hình LCD mặc định ở trạng thái xem đèn (VIEW_LIGHT) của chế độ xem (VIEW).
 ### II. Máy trạng thái đèn giao thông:
 1. Chế độ tự động (AUTO):  
  * Ở chế độ tự động (AUTO), hệ thống sẽ chuyển đèn tự động theo thứ tự ĐỎ-XANH, ĐỎ-VÀNG, XANH-ĐỎ, VÀNG-ĐỎ, ĐỎ-XANH, ...
@@ -97,9 +97,9 @@ CO3009-Assignment/
  * Để chuyển đổi giữa các các trạng thái tự động và các trạng thái điều chỉnh bằng tay, người dùng chỉ cần nhấn BTN 1 (Khi máy trạng thái của LCD không ở chế độ chỉnh thời gian (SET)). Tuy nhiên, khi nhấn BTN 2 (Hệ thống vào chế độ chỉnh thời gian (SET)), chế độ MAN tự động chuyển sang chế độ AUTO cho tới khi thoát khỏi chế độ chỉnh thời gian.
 ### III. Máy trạng thái cho LCD:
 1. Chế độ xem (VIEW):  
- * Trạng thái mặc định của chế độ xem (VIEW) là trạng thái xem đèn (VIEW_LIGHT). Trạng thái này sẽ hiển thị trạng thái đèn của 2 làn cùng với thời gian đèn mỗi làn kèm với chữ "AUTO" hoặc "MAN" thể hiện hệ thống đang ở chế độ AUTO hoặc chế độ MAN của máy trạng thái đèn giao thông.  
- * Khi nhấn BTN 4 từ trạng thái xem đèn (VIEW_LIGHT), hệ thống sẽ chuyển sang trạng thái xem nhiệt độ (VIEW_TEMP). Trạng thái này sẽ hiển thị nhiệt độ đọc được từ cảm biến DHT20 (Cảm biến đọc mỗi 2 giây). Khi không nhấn BTN 2, BTN 3 (Khi máy trạng thái đèn giao thông ở chế độ AUTO) hay BTN 4, sau 5s, hệ thống sẽ tự động chuyển trạng thái xem nhiệt độ (VIEW_TEMP) về lại trạng thái xem đèn (VIEW_LIGHT).  
- * Khi nhấn BTN 4 từ trạng thái xem nhiệt độ (VIEW_TEMP), hệ thống sẽ chuyển sang trạng thái xem độ ẩm (VIEW_HUMI). Trạng thái này sẽ hiển thị độ ẩm đọc được từ cảm biến DHT20. Khi không nhấn BTN 2, BTN 3 (Khi máy trạng thái đèn giao thông ở chế độ AUTO) hay BTN 4, sau 5s, hệ thống sẽ tự động chuyển trạng thái xem độ ẩm (VIEW_HUMI) về lại trạng thái xem đèn (VIEW_LIGHT).  
+ * Trạng thái mặc định của chế độ xem (VIEW) là trạng thái xem đèn (VIEW_LIGHT).  
+ * Khi nhấn BTN 4 từ trạng thái xem đèn (VIEW_LIGHT), hệ thống sẽ chuyển sang trạng thái xem nhiệt độ (VIEW_TEMP). Khi không nhấn BTN 2, BTN 3 (Khi máy trạng thái đèn giao thông ở chế độ AUTO) hay BTN 4, sau 5s, hệ thống sẽ tự động chuyển trạng thái xem nhiệt độ (VIEW_TEMP) về lại trạng thái xem đèn (VIEW_LIGHT).  
+ * Khi nhấn BTN 4 từ trạng thái xem nhiệt độ (VIEW_TEMP), hệ thống sẽ chuyển sang trạng thái xem độ ẩm (VIEW_HUMI). Khi không nhấn BTN 2, BTN 3 (Khi máy trạng thái đèn giao thông ở chế độ AUTO) hay BTN 4, sau 5s, hệ thống sẽ tự động chuyển trạng thái xem độ ẩm (VIEW_HUMI) về lại trạng thái xem đèn (VIEW_LIGHT).  
  * Khi nhấn BTN 4 từ trạng thái xem độ ẩm (VIEW_HUMI), hệ thống sẽ chuyển sang trạng thái xem đèn (VIEW_LIGHT).  
  * Khi máy trạng thái đèn giao thông ở chế độ AUTO, BTN 3 sẽ thực hiện tác vụ ngược lại với BTN 4, với mỗi lần người dùng nhấn BTN 3, hệ thống sẽ đi từ qua trạng thái theo thứ tự VIEW_LIGHT, VIEW_HUMI, VIEW_TEMP, VIEW_LIGHT, ...
 2. Chế độ chỉnh thời gian (SET):  
