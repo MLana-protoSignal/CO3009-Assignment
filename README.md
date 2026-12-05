@@ -38,7 +38,7 @@ CO3009-Assignment/
 │   │            fsm_manual.h, fsm_sensor.h, fsm_traffic.h, fsm_tuning.h,  
 |   |            fsm_ui.h, global.h, input.h, lcd_i2c.h, led.h, main.h,  
 |   |            scheduler.h, sensor.h, software_timer.h, stm32f1xx_hal_conf.h,  
-|   |            stm32f1xx_it.h, system_stm32f1xx.c, traffic_light.h  
+|   |            stm32f1xx_it.h, traffic_light.h  
 │   ├── Src/     button.c, dht20.c, display.c, fsm_automatic.c,  
 │   │            fsm_manual.c, fsm_sensor.c, fsm_traffic.c, fsm_tuning.c,  
 |   |            fsm_ui.c, global.c, input.c, lcd_i2c.c, led.c, main.c,  
@@ -72,14 +72,14 @@ CO3009-Assignment/
 ├── .mxproject  
 ├── .project  
 ├── CO3009_Assignment.ioc  
-├── STM32F103RBTX_FLASH.ld  
-└── README.md  
+├── README.md  
+└── STM32F103RBTX_FLASH.ld  
 ```
 ---
 
 ## Build và nạp chương trình
 1.	Clone mã nguồn: git clone https://github.com/MLana-protoSignal/CO3009-Assignment.git  
-2.	Mở STM32CubeIDE → File → Open Projects from File System → chọn thư mục dự án.  
+2.	Mở STM32CubeIDE → File → Open Projects from File System → Chọn thư mục dự án.  
 3.	Kiểm tra cấu hình: Board NUCLEO-F103RB, SYS → Debug: Serial Wire.  
 4.	Build chương trình (Ctrl + B).  
 5.	Nạp chương trình bằng STM32CubeProgrammer thông qua file HEX (File có đuôi .hex ở folder Debug).
@@ -94,16 +94,18 @@ CO3009-Assignment/
 2. Chế độ điều chỉnh bằng tay (MAN):  
  * Ở chế độ điều chỉnh bằng tay (MAN), mỗi lần người dùng nhấn BTN 3, hệ thống sẽ chuyển đèn theo thứ tự ĐỎ-XANH, ĐỎ-VÀNG, XANH-ĐỎ, VÀNG-ĐỎ, ĐỎ-XANH, ... Ngoài ra, với các trạng thái điều chỉnh bằng tay có đèn vàng, hệ thống sẽ load thời gian đèn vàng dùng cho trạng thái đèn vàng của làn đường tương ứng được dùng trong chế độ AUTO rồi tự động đếm ngược và chuyển sang trạng thái đèn tiếp theo.
 3. Chuyển đổi giữa chế độ tự động (AUTO) và chế độ điều chỉnh bằng tay (MAN):  
- * Để chuyển đổi giữa các các trạng thái tự động và các trạng thái điều chỉnh bằng tay, người dùng chỉ cần nhấn BTN 1 (Khi máy trạng thái của LCD không ở chế độ chỉnh thời gian (SET)). Tuy nhiên, khi nhấn BTN 2 (Hệ thống vào chế độ chỉnh thời gian (SET)), chế độ MAN tự động chuyển sang chế độ AUTO cho tới khi thoát khỏi chế độ chỉnh thời gian.
+ * Để chuyển đổi giữa các các trạng thái tự động và các trạng thái điều chỉnh bằng tay, người dùng chỉ cần nhấn BTN 1 (Khi máy trạng thái của LCD không ở chế độ chỉnh thời gian (SET)). Tuy nhiên, khi nhấn BTN 2 (Hệ thống vào chế độ chỉnh thời gian (SET)), chế độ MAN tự động chuyển sang chế độ AUTO.
 ### III. Máy trạng thái cho LCD:
 1. Chế độ xem (VIEW):  
  * Trạng thái mặc định của chế độ xem (VIEW) là trạng thái xem đèn (VIEW_LIGHT).  
- * Khi nhấn BTN 4 từ trạng thái xem đèn (VIEW_LIGHT), hệ thống sẽ chuyển sang trạng thái xem nhiệt độ (VIEW_TEMP). Khi không nhấn BTN 2, BTN 3 (Khi máy trạng thái đèn giao thông ở chế độ AUTO) hay BTN 4, sau 5s, hệ thống sẽ tự động chuyển trạng thái xem nhiệt độ (VIEW_TEMP) về lại trạng thái xem đèn (VIEW_LIGHT).  
- * Khi nhấn BTN 4 từ trạng thái xem nhiệt độ (VIEW_TEMP), hệ thống sẽ chuyển sang trạng thái xem độ ẩm (VIEW_HUMI). Khi không nhấn BTN 2, BTN 3 (Khi máy trạng thái đèn giao thông ở chế độ AUTO) hay BTN 4, sau 5s, hệ thống sẽ tự động chuyển trạng thái xem độ ẩm (VIEW_HUMI) về lại trạng thái xem đèn (VIEW_LIGHT).  
+ * Khi nhấn BTN 4 từ trạng thái xem đèn (VIEW_LIGHT), hệ thống sẽ chuyển sang trạng thái xem nhiệt độ (VIEW_TEMP). Khi không nhấn BTN 2, BTN 3 (Khi máy trạng thái đèn giao thông ở chế độ AUTO) hay BTN 4, sau 5s, hệ thống sẽ tự động chuyển về lại trạng thái xem đèn (VIEW_LIGHT).  
+ * Khi nhấn BTN 4 từ trạng thái xem nhiệt độ (VIEW_TEMP), hệ thống sẽ chuyển sang trạng thái xem độ ẩm (VIEW_HUMI). Khi không nhấn BTN 2, BTN 3 (Khi máy trạng thái đèn giao thông ở chế độ AUTO) hay BTN 4, sau 5s, hệ thống sẽ tự động chuyển về lại trạng thái xem đèn (VIEW_LIGHT).  
  * Khi nhấn BTN 4 từ trạng thái xem độ ẩm (VIEW_HUMI), hệ thống sẽ chuyển sang trạng thái xem đèn (VIEW_LIGHT).  
- * Khi máy trạng thái đèn giao thông ở chế độ AUTO, BTN 3 sẽ thực hiện tác vụ ngược lại với BTN 4, với mỗi lần người dùng nhấn BTN 3, hệ thống sẽ đi từ qua trạng thái theo thứ tự VIEW_LIGHT, VIEW_HUMI, VIEW_TEMP, VIEW_LIGHT, ...
+ * Khi máy trạng thái đèn giao thông ở chế độ AUTO, BTN 3 sẽ thực hiện tác vụ ngược lại với BTN 4, với mỗi lần người dùng nhấn BTN 3, hệ thống sẽ đi qua các trạng thái theo thứ tự VIEW_LIGHT, VIEW_HUMI, VIEW_TEMP, VIEW_LIGHT, ...
 2. Chế độ chỉnh thời gian (SET):  
- * Khi vào chế độ chỉnh thời gian (SET), với mỗi lần người dùng nhấn BTN 2, hệ thống sẽ lần lượt đi vào các trạng thái theo thứ tự chỉnh thời gian đèn xanh làn 1 (SET_G1), chỉnh thời gian đèn vàng làn 1 (SET_A1), chỉnh thời gian đèn xanh làn 2 (SET_G2), chỉnh thời gian đèn vàng làn 2 (SET_A2). Chỉ khi người dùng nhấn BTN 2 sau khi hoàn tất chỉnh thời gian đèn vàng làn 2 (SET_A2), hệ thống mới lưu thời gian các đèn đã được chỉnh và đưa người dùng về trạng thái VIEW_LIGHT của chế độ VIEW.  
+ * Khi vào chế độ chỉnh thời gian (SET), với mỗi lần người dùng nhấn BTN 2, hệ thống sẽ lần lượt đi vào các trạng thái theo thứ tự chỉnh thời gian đèn xanh làn 1 (SET_G1), chỉnh thời gian đèn vàng làn 1 (SET_A1), chỉnh thời gian đèn xanh làn 2 (SET_G2), chỉnh thời gian đèn vàng làn 2 (SET_A2). Chỉ khi người dùng nhấn BTN 2 sau khi hoàn tất chỉnh thời gian đèn vàng làn 2 (SET_A2), hệ thống mới lưu thời gian các đèn đã được chỉnh và đưa người dùng về trạng thái VIEW_LIGHT của chế độ VIEW.
+ * BTN 3 có chức năng tăng số hiển thị trên màn hình LCD. Nhấn giữ BTN 3 thì số sẽ tăng nhanh. Giá trị tối đa đèn xanh có thể có là 99 giây và giá trị tối đa đèn vàng có thể có là 9 giây.  
+ * BTN 4 có chức năng giảm số hiển thị trên màn hình LCD. Nhấn giữ BTN 4 thì số sẽ giảm nhanh. Giá trị tối thiểu đèn xanh có thể có là 5 giây và giá trị tối thiểu đèn vàng có thể có là 2 giây.  
  * Trong quá trình chỉnh thời gian, trước khi nhấn BTN 2 ở trạng thái SET_A2, chỉ cần người dùng nhấn BTN 1, hệ thống sẽ hủy chế độ SET và thời gian vừa chỉnh sẽ không được lưu vào hệ thống.  
  * Sau khi hệ thống lưu thời gian các đèn đã được chỉnh và đưa người dùng về trạng thái VIEW_LIGHT của chế độ VIEW, người dùng phải đợi máy trạng thái của đèn giao thông về lại trạng thái ĐỎ-XANH của chế độ AUTO, hệ thống lúc này mới sử dụng thời gian mà người dùng vừa lưu trước đó. Trong quá trình đợi, máy trạng thái của đèn giao thông về lại trạng thái ĐỎ-XANH của chế độ AUTO, LCD sẽ hiển thị kèm "*MOI" để báo hiệu cho người dùng biết hệ thống chưa sử dụng thời gian mà người dùng vừa lưu trước đó.  
  * Công thức tính toán thời gian đèn đỏ ở cả 2 làn:  
@@ -111,6 +113,6 @@ CO3009-Assignment/
    +) T(Đỏ làn 2) = T(Xanh làn 1) + T(Vàng làn 1)  
 ### IV. Link video demo: 
 
-Video Demo các sử dụng: https://drive.google.com/file/d/1_Huc8RFnLdKb0QYvOQ7KSUDz9o-on0Tl/view?usp=drive_link
+Video Demo cách sử dụng: https://drive.google.com/file/d/1_Huc8RFnLdKb0QYvOQ7KSUDz9o-on0Tl/view?usp=drive_link
 
 ---
